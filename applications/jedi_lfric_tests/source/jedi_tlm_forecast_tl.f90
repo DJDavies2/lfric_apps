@@ -60,6 +60,7 @@ program jedi_tlm_forecast_tl
 
   character(*), parameter :: program_name = "jedi_tlm_forecast_tl"
 
+write(0, '(a)') "in jedi_tlm_forecast_tl 1"; flush(0)
   ! Infrastructure config
   call parse_command_line( filename )
 
@@ -68,22 +69,27 @@ program jedi_tlm_forecast_tl
         'Application built with '//trim(PRECISION_REAL)// &
         '-bit real numbers'
   call log_event( log_scratch_space, LOG_LEVEL_ALWAYS )
+write(0, '(a)') "in jedi_tlm_forecast_tl 2"; flush(0)
 
   ! Run object - handles initialization and finalization of required
   ! infrastructure. Initialize external libraries such as XIOS
   call jedi_run%initialise( program_name, model_communicator )
+write(0, '(a)') "in jedi_tlm_forecast_tl 3"; flush(0)
 
   ! Ensemble applications would split the communicator here
 
   ! Initialize LFRic infrastructure
   call jedi_run%initialise_infrastructure( filename, model_communicator )
+write(0, '(a)') "in jedi_tlm_forecast_tl 4"; flush(0)
 
   ! Get the configuration
   config => jedi_run%get_config()
+write(0, '(a)') "in jedi_tlm_forecast_tl 5"; flush(0)
 
   ! Get the forecast length
   forecast_length_str = config%jedi_lfric_settings%forecast_length()
   call forecast_length%init(forecast_length_str)
+write(0, '(a)') "in jedi_tlm_forecast_tl 6"; flush(0)
 
   ! Create geometry
   call jedi_geometry%initialise( model_communicator, config )
